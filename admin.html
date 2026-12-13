@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — ZAREEN Atelier</title>
+  <meta name="description" content="ZAREEN Store Admin Dashboard — Manage Cash on Delivery orders, product inventory, pricing, and photos." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23d4b26a' font-family='Georgia,serif' font-size='38' font-weight='600'%3EZ%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="admin">
+  <!-- ======================== ADMIN HEADER ======================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Back to Storefront">
+        <span class="brand-logo__name">ZAREEN</span>
+        <span class="brand-logo__sub">Admin &middot; Console</span>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 1.25rem;">
+        <a href="index.html" class="nav-link">View Storefront</a>
+        <button type="button" id="admin-logout-btn" class="filter-btn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================== LOGIN VIEW ======================== -->
+    <section class="container" id="admin-login-section">
+      <div class="admin-login-wrap panel-card">
+        <span class="eyebrow">Protected Access</span>
+        <h1 class="panel-card__title" style="font-size: 2.1rem;">Admin Sign In</h1>
+        <p class="panel-card__sub">Manage ZAREEN COD orders, pricing, stock, and product photography.</p>
+
+        <form id="admin-login-form">
+          <div class="form-field" style="margin-bottom: 1rem;">
+            <label class="form-label" for="admin-email">Admin Email</label>
+            <input class="form-input" type="email" id="admin-email" required value="admin@zareenatelier.pk" />
+          </div>
+
+          <div class="form-field" style="margin-bottom: 1.25rem;">
+            <label class="form-label" for="admin-password">Password</label>
+            <input class="form-input" type="password" id="admin-password" required placeholder="Enter password" />
+          </div>
+
+          <div class="form-error" id="admin-login-error" hidden></div>
+
+          <button type="submit" class="btn btn--dark" id="admin-login-submit" style="width: 100%; margin-top: 0.75rem;">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <div class="admin-hint">
+          <strong>Default Admin Credentials:</strong><br />
+          Email: <code>admin@zareenatelier.pk</code><br />
+          Password: <code>Zareen@2026</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== DASHBOARD VIEW ======================== -->
+    <div id="admin-dashboard" hidden>
+      <section class="admin-topbar">
+        <div class="container admin-topbar__inner">
+          <div>
+            <span class="eyebrow" style="color: var(--color-gold-light);">Store Operations</span>
+            <h1 class="page-hero__title" style="font-size: clamp(2rem, 3.8vw, 2.85rem);">ZAREEN Dashboard</h1>
+          </div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn--gold" id="open-add-product-btn">+ Add New Product</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 2.25rem;">
+        <div class="container">
+          <!-- KPI Summary -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-card__label">Total Revenue</div>
+              <div class="kpi-card__value" id="stat-revenue">PKR 0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__label">Total COD Orders</div>
+              <div class="kpi-card__value" id="stat-orders">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__label">Pending Orders</div>
+              <div class="kpi-card__value" id="stat-pending">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__label">Catalog Products</div>
+              <div class="kpi-card__value" id="stat-products">0</div>
+            </div>
+          </div>
+
+          <!-- Dashboard Tabs -->
+          <div class="admin-tabs">
+            <div class="filter-group" role="tablist">
+              <button type="button" class="filter-btn is-active" id="tab-orders-btn" data-admin-tab="orders">COD Orders</button>
+              <button type="button" class="filter-btn" id="tab-products-btn" data-admin-tab="products">Products &amp; Stock</button>
+            </div>
+
+            <div id="orders-filter-wrap" style="display: flex; align-items: center; gap: 0.65rem;">
+              <label for="admin-order-status-filter" class="form-label" style="margin: 0;">Status:</label>
+              <select id="admin-order-status-filter" class="admin-status-select">
+                <option value="">All Orders</option>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Dispatched">Dispatched</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+
+            <div id="products-search-wrap" class="search-box" style="max-width: 280px;" hidden>
+              <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="admin-product-search" class="search-box__input" placeholder="Search products..." />
+            </div>
+          </div>
+
+          <!-- ORDERS TAB -->
+          <div id="panel-orders">
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Delivery Address</th>
+                    <th>Items</th>
+                    <th>Total (PKR)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody">
+                  <tr><td colspan="6" style="text-align: center; padding: 2rem;">Loading orders...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PRODUCTS TAB -->
+          <div id="panel-products" hidden>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Product</th>
+                    <th>Collection / Fabric</th>
+                    <th>Price (PKR)</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-products-tbody">
+                  <tr><td colspan="6" style="text-align: center; padding: 2rem;">Loading products...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ======================== ADD / EDIT PRODUCT MODAL ======================== -->
+  <div class="admin-modal-backdrop" id="product-modal" hidden>
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); margin-bottom: 1.25rem;">
+        <div>
+          <span class="eyebrow">Catalog Editor</span>
+          <h2 class="panel-card__title" id="product-modal-title" style="margin: 0.2rem 0 0;">Add New Product</h2>
+        </div>
+        <button type="button" class="cart-drawer__close" id="close-product-modal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="product-editor-form" enctype="multipart/form-data">
+        <input type="hidden" id="edit-product-id" value="" />
+
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label class="form-label" for="prod-name">Product Name *</label>
+            <input class="form-input" type="text" id="prod-name" required placeholder="e.g. Royal Gold Embroidered Lawn" />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="prod-price">Price (PKR) *</label>
+            <input class="form-input" type="number" id="prod-price" min="100" step="50" required placeholder="5450" />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="prod-collection">Collection *</label>
+            <select class="form-select" id="prod-collection" required>
+              <option value="Ready-to-Wear">Ready-to-Wear</option>
+              <option value="Unstitched">Unstitched</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="prod-category">Fabric Category *</label>
+            <select class="form-select" id="prod-category" required>
+              <option value="Lawn">Lawn</option>
+              <option value="Khaddar">Khaddar</option>
+              <option value="Silk">Silk</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="prod-pieces">Label (Optional)</label>
+            <input class="form-input" type="text" id="prod-pieces" placeholder="e.g. 3-Piece Unstitched" />
+          </div>
+
+          <div class="form-field form-field--full">
+            <label class="form-label" for="prod-details">Fabric / Sizing Details</label>
+            <input class="form-input" type="text" id="prod-details" placeholder="e.g. Shirt 3m · Trouser 2.5m · Organza Dupatta 2.5m" />
+          </div>
+
+          <div class="form-field form-field--full">
+            <label class="form-label" for="prod-image-file">Upload Product Photo (JPG / PNG / WebP)</label>
+            <input class="form-input" type="file" id="prod-image-file" accept="image/jpeg,image/png,image/webp" />
+          </div>
+
+          <div class="form-field form-field--full">
+            <label class="form-label" for="prod-image-url">Or Image Path / URL</label>
+            <input class="form-input" type="text" id="prod-image-url" placeholder="images/ivory-lawn.jpg" />
+          </div>
+
+          <div class="form-field" style="flex-direction: row; align-items: center; gap: 0.6rem;">
+            <input type="checkbox" id="prod-featured" />
+            <label class="form-label" for="prod-featured" style="margin: 0;">Show in Home Featured</label>
+          </div>
+
+          <div class="form-field" style="flex-direction: row; align-items: center; gap: 0.6rem;">
+            <input type="checkbox" id="prod-instock" checked />
+            <label class="form-label" for="prod-instock" style="margin: 0;">In Stock</label>
+          </div>
+        </div>
+
+        <div class="form-error" id="product-form-error" hidden></div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem;">
+          <button type="button" class="filter-btn" id="cancel-product-modal">Cancel</button>
+          <button type="submit" class="btn btn--gold" id="save-product-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

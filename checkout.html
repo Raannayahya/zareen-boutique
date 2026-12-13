@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COD Checkout &amp; Order Tracking — ZAREEN</title>
+  <meta
+    name="description"
+    content="Complete your ZAREEN order with Cash on Delivery across Pakistan or track an existing order status."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23d4b26a' font-family='Georgia,serif' font-size='38' font-weight='600'%3EZ%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="checkout">
+  <!-- ======================== NAVBAR ======================== -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="ZAREEN Home">
+        <span class="brand-logo__name">ZAREEN</span>
+        <span class="brand-logo__sub">Lahore &middot; Atelier</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="ready-to-wear.html" class="nav-link">Ready-to-Wear</a></li>
+          <li class="nav-item--dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span>Unstitched</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="nav-dropdown" aria-label="Unstitched Categories">
+              <li><a href="unstitched.html" class="nav-dropdown__link">All Unstitched</a></li>
+              <li><a href="unstitched-lawn.html" class="nav-dropdown__link">Unstitched Lawn</a></li>
+              <li><a href="unstitched-khaddar.html" class="nav-dropdown__link">Unstitched Khaddar</a></li>
+              <li><a href="unstitched-silk.html" class="nav-dropdown__link">Unstitched Silk</a></li>
+            </ul>
+          </li>
+          <li><a href="products.html" class="nav-link">All Products</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================== PAGE HEADER ======================== -->
+    <section class="page-hero" aria-labelledby="checkout-heading">
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow">Cash on Delivery &middot; Nationwide</span>
+          <h1 class="page-hero__title" id="checkout-heading">Checkout</h1>
+          <p class="page-hero__subtitle">
+            Pay conveniently in cash when your ZAREEN parcel arrives at your doorstep. Free delivery on orders above PKR 10,000.
+          </p>
+        </div>
+        <a href="#track-section" class="btn btn--outline-light">Track Existing Order</a>
+      </div>
+    </section>
+
+    <!-- ======================== CHECKOUT FORM + SUMMARY ======================== -->
+    <section class="section" aria-label="Cash on Delivery Checkout">
+      <div class="container">
+        <!-- Active Checkout Form & Bag Summary -->
+        <div class="checkout-grid" id="checkout-layout">
+          <div class="panel-card">
+            <span class="eyebrow">Step 1 of 1</span>
+            <h2 class="panel-card__title">Delivery Details</h2>
+            <p class="panel-card__sub">Enter your contact and shipping information across Pakistan.</p>
+
+            <form id="cod-checkout-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="cod-name">Full Name *</label>
+                  <input class="form-input" type="text" id="cod-name" name="customerName" required placeholder="e.g. Ayesha Khan" />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="cod-phone">Mobile / WhatsApp Number *</label>
+                  <input class="form-input" type="tel" id="cod-phone" name="phone" required placeholder="03XXXXXXXXX" />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="cod-city">City *</label>
+                  <select class="form-select" id="cod-city" name="city" required>
+                    <option value="">Select your city</option>
+                    <option value="Lahore">Lahore</option>
+                    <option value="Karachi">Karachi</option>
+                    <option value="Islamabad">Islamabad</option>
+                    <option value="Rawalpindi">Rawalpindi</option>
+                    <option value="Faisalabad">Faisalabad</option>
+                    <option value="Multan">Multan</option>
+                    <option value="Peshawar">Peshawar</option>
+                    <option value="Quetta">Quetta</option>
+                    <option value="Sialkot">Sialkot</option>
+                    <option value="Gujranwala">Gujranwala</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Other">Other City (Pakistan)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="cod-email">Email (Optional)</label>
+                  <input class="form-input" type="email" id="cod-email" name="email" placeholder="you@example.com" />
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="cod-address">Complete Street Address *</label>
+                  <textarea class="form-textarea" id="cod-address" name="address" rows="3" required placeholder="House / Flat #, Street, Block / Sector, Nearest Landmark"></textarea>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="cod-notes">Delivery Notes (Optional)</label>
+                  <input class="form-input" type="text" id="cod-notes" name="notes" placeholder="e.g. Call before delivery, preferred time" />
+                </div>
+              </div>
+
+              <div class="cod-payment-box">
+                <div>
+                  <strong>Payment Method: Cash on Delivery (COD)</strong>
+                  <span>Pay cash directly to the courier upon receiving your ZAREEN order.</span>
+                </div>
+                <span class="status-badge status-badge--confirmed">Selected</span>
+              </div>
+
+              <div class="form-error" id="checkout-error" hidden></div>
+
+              <div style="margin-top: 1.5rem;">
+                <button type="submit" class="btn btn--gold" id="place-order-btn" style="width: 100%;">
+                  Place Cash on Delivery Order
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="panel-card" aria-label="Order Summary">
+            <span class="eyebrow">Order Summary</span>
+            <h2 class="panel-card__title">Your Bag</h2>
+            <p class="panel-card__sub">Verified live prices in PKR.</p>
+
+            <div id="checkout-items"></div>
+
+            <div style="margin-top: 1rem;">
+              <div class="cart-summary-row">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal">PKR 0</span>
+              </div>
+              <div class="cart-summary-row">
+                <span>Nationwide Delivery</span>
+                <span id="checkout-shipping">PKR 0</span>
+              </div>
+              <div class="cart-summary-row cart-summary-row--total">
+                <span>Total Payable (COD)</span>
+                <span id="checkout-total">PKR 0</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Order Confirmation Receipt (shown after successful POST /api/orders) -->
+        <div class="receipt-card" id="order-confirmation" hidden>
+          <span class="eyebrow">Order Confirmed &middot; Cash on Delivery</span>
+          <h2 class="section-title" style="margin-top: 0.35rem;">Thank You for Ordering!</h2>
+          <p class="section-subtitle" style="margin-bottom: 1.25rem;">
+            Your order has been saved in our system. Save your Order Number below to track dispatch status anytime.
+          </p>
+
+          <div class="cod-payment-box" style="margin-top: 0;">
+            <div>
+              <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em;">Order Number</span>
+              <strong id="receipt-order-number" style="font-size: 1.45rem; letter-spacing: 0.1em; color: var(--color-ink);">ZRN-1001</strong>
+            </div>
+            <span class="status-badge status-badge--pending">Pending</span>
+          </div>
+
+          <p style="margin-top: 1.15rem; font-size: 0.92rem; color: var(--color-charcoal);">
+            <strong>Customer:</strong> <span id="receipt-customer"></span><br />
+            <strong>Delivery Address:</strong> <span id="receipt-address"></span>
+          </p>
+
+          <ul class="receipt-list" id="receipt-items"></ul>
+
+          <div class="cart-summary-row cart-summary-row--total" style="border-top: none; margin-top: 0; padding-top: 0;">
+            <span>Total Cash on Delivery</span>
+            <span id="receipt-total">PKR 0</span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.5rem;">
+            <a id="receipt-wa-btn" href="https://wa.me/923075333840" target="_blank" rel="noopener noreferrer" class="btn btn--gold">
+              Confirm on WhatsApp
+            </a>
+            <a href="index.html" class="btn btn--dark">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TRACK ORDER SECTION ======================== -->
+    <section class="section section--sand" id="track-section" aria-labelledby="track-heading">
+      <div class="container">
+        <span class="eyebrow">Live Order Status</span>
+        <h2 class="section-title" id="track-heading">Track Your Order</h2>
+        <p class="section-subtitle" style="margin-bottom: 1.4rem;">
+          Enter your ZAREEN Order Number (for example, <code>ZRN-1001</code>) to check live status.
+        </p>
+
+        <form class="track-bar" id="track-order-form">
+          <input
+            type="text"
+            id="track-order-input"
+            class="form-input"
+            placeholder="Enter Order Number (e.g. ZRN-1001)"
+            aria-label="Order Number"
+            required
+          />
+          <button type="submit" class="btn btn--dark" id="track-order-btn">Track Order</button>
+        </form>
+
+        <div id="track-order-result" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand__name">ZAREEN</p>
+          <p class="footer-brand__desc">
+            Contemporary Pakistani women's clothing in Lawn, Khaddar, and Silk. Designed with restraint, detail, and enduring grace.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ready-to-wear.html">Ready-to-Wear</a></li>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="unstitched.html">All Unstitched</a></li>
+            <li><a href="unstitched-lawn.html">Unstitched Lawn</a></li>
+            <li><a href="unstitched-khaddar.html">Unstitched Khaddar</a></li>
+            <li><a href="unstitched-silk.html">Unstitched Silk</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contact &amp; Connect</h2>
+          <ul class="footer-list">
+            <li><a href="tel:+923075333840">+92 307 5333840</a></li>
+            <li><a href="mailto:hello@zareenatelier.pk">hello@zareenatelier.pk</a></li>
+            <li>Gulberg III, Lahore, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> ZAREEN Atelier. All rights reserved.</p>
+        <p>Cash on Delivery &amp; Bank Transfer Available Across Pakistan</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

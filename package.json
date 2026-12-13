@@ -1,0 +1,13 @@
+{
+  "name": "zareen-boutique",
+  "version": "1.0.0",
+  "description": "ZAREEN Pakistani Women's Clothing Boutique — Full-stack Express + SQLite store with Add to Cart, COD Checkout, WhatsApp ordering, and Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
+  }
+}

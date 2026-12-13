@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Products — ZAREEN | Ready-to-Wear &amp; Unstitched Catalog</title>
+  <meta
+    name="description"
+    content="Browse ZAREEN's complete women's clothing catalog across Ready-to-Wear and Unstitched Lawn, Khaddar, and Silk. Filter by fabric and order directly on WhatsApp."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23d4b26a' font-family='Georgia,serif' font-size='38' font-weight='600'%3EZ%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="products">
+  <!-- ======================== NAVBAR ======================== -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="ZAREEN Home">
+        <span class="brand-logo__name">ZAREEN</span>
+        <span class="brand-logo__sub">Lahore &middot; Atelier</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="ready-to-wear.html" class="nav-link">Ready-to-Wear</a></li>
+          <li class="nav-item--dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false">
+              <span>Unstitched</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="nav-dropdown" aria-label="Unstitched Categories">
+              <li><a href="unstitched.html" class="nav-dropdown__link">All Unstitched</a></li>
+              <li><a href="unstitched-lawn.html" class="nav-dropdown__link">Unstitched Lawn</a></li>
+              <li><a href="unstitched-khaddar.html" class="nav-dropdown__link">Unstitched Khaddar</a></li>
+              <li><a href="unstitched-silk.html" class="nav-dropdown__link">Unstitched Silk</a></li>
+            </ul>
+          </li>
+          <li><a href="products.html" class="nav-link is-active" aria-current="page">All Products</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================== PAGE HEADER ======================== -->
+    <section class="page-hero" aria-labelledby="collection-heading">
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow">2026 Complete Catalog</span>
+          <h1 class="page-hero__title" id="collection-heading">All Products</h1>
+          <p class="page-hero__subtitle">
+            Browse every Ready-to-Wear and Unstitched piece in Lawn, Khaddar, and Silk. Click "Order on WhatsApp" on any item for direct WhatsApp ordering.
+          </p>
+        </div>
+        <p class="page-hero__count" id="results-count" aria-live="polite">Showing 18 products</p>
+      </div>
+    </section>
+
+    <!-- ======================== CATALOG & FILTERS ======================== -->
+    <section class="section" aria-label="Product Catalog">
+      <div class="container">
+        <div class="catalog-controls">
+          <div class="filter-group" id="category-filters" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-btn is-active" data-category="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-category="Lawn" aria-pressed="false">Lawn</button>
+            <button type="button" class="filter-btn" data-category="Khaddar" aria-pressed="false">Khaddar</button>
+            <button type="button" class="filter-btn" data-category="Silk" aria-pressed="false">Silk</button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="product-search"
+              class="search-box__input"
+              placeholder="Search Silk, Lawn, Unstitched..."
+              aria-label="Search products"
+              autocomplete="off"
+            />
+            <button type="button" id="search-clear" class="search-box__clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="products-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h2 class="empty-state__title">No matching ensembles found</h2>
+          <p class="empty-state__desc">
+            Try searching for another fabric or style, or reset your filters to view the full collection.
+          </p>
+          <button type="button" class="btn btn--dark" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand__name">ZAREEN</p>
+          <p class="footer-brand__desc">
+            Contemporary Pakistani women's clothing in Lawn, Khaddar, and Silk. Designed with restraint, detail, and enduring grace.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ready-to-wear.html">Ready-to-Wear</a></li>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="unstitched.html">All Unstitched</a></li>
+            <li><a href="unstitched-lawn.html">Unstitched Lawn</a></li>
+            <li><a href="unstitched-khaddar.html">Unstitched Khaddar</a></li>
+            <li><a href="unstitched-silk.html">Unstitched Silk</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contact &amp; Connect</h2>
+          <ul class="footer-list">
+            <li><a href="tel:+923075333840">+92 307 5333840</a></li>
+            <li><a href="mailto:hello@zareenatelier.pk">hello@zareenatelier.pk</a></li>
+            <li>Gulberg III, Lahore, Pakistan</li>
+          </ul>
+
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a href="https://instagram.com/zareenatelier" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://facebook.com/zareenatelier" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="https://wa.me/923075333840" data-whatsapp-chat class="social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> ZAREEN Atelier. All rights reserved.</p>
+        <p>Cash on Delivery &amp; Bank Transfer Available Across Pakistan</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/923075333840" data-whatsapp-chat target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat with ZAREEN on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
